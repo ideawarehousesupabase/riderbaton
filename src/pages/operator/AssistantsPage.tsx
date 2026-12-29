@@ -78,7 +78,7 @@ export function AssistantsPage() {
           onConfirm={() => { dispatch({ type: 'assistant/delete', id: deleting.id }); toast('Assistant deleted') }}
           onClose={() => setDeleting(null)}
         >
-          This also removes their competency records from the demonstration data.
+          This also removes their competency records.
         </ConfirmDelete>
       )}
     </>

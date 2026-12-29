@@ -26,7 +26,7 @@ export function ChildrenPage() {
 
   return (
     <>
-      <PageHeader title="Child registry" description={`${state.children.length} children with contracted transport. All names and details are fictional.`} />
+      <PageHeader title="Child registry" description={`${state.children.length} children with contracted transport.`} />
       <Panel flush>
         <Toolbar>
           <SearchBox label="Search name, ID or requirement" value={query} onChange={setQuery} />

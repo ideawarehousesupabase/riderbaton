@@ -36,7 +36,6 @@ export function ScanDialog({ childId, onScanned, onClose }: Props) {
         <div className={cx('grid size-36 place-items-center rounded-2xl border-4', stage === 'matched' ? 'border-chart-pass' : stage === 'missing' ? 'border-chart-fail' : 'border-white/70')}>
           <QrCode className={cx('size-20', stage === 'missing' ? 'text-white/20' : 'text-white', stage === 'scanning' && 'animate-pulse')} strokeWidth={1.25} aria-hidden="true" />
         </div>
-        <p className="mt-4 text-sm text-navy-100">Simulated camera</p>
       </div>
       <div aria-live="polite" className="mt-5">
         {stage === 'matched' && medication && (

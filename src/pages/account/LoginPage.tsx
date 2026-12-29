@@ -1,18 +1,12 @@
-import { CheckCircle2, ExternalLink } from 'lucide-react'
+import { CheckCircle2 } from 'lucide-react'
 import { useState, type FormEvent } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { useAuth } from '@/auth/AuthContext'
 import { HOME_BY_ROLE } from '@/auth/roles'
 import { Button } from '@/components/Button'
 import { Input } from '@/components/Field'
-import { handoverToken, schoolToken } from '@/data/secureLinks'
 import { loginUser } from '@/services/authService'
 import { AccountLayout, FormError } from './AccountLayout'
-
-const demoLinks = [
-  { label: 'School staff link', note: 'Larkfield School, raise a baton flag', to: `/link/school/${schoolToken('SCH-1')}` },
-  { label: 'Parent handover link', note: 'Freya Collins, run PM-07', to: `/link/handover/${handoverToken('PM-07', 'CH-005')}` },
-]
 
 export default function LoginPage() {
   const { user, signIn } = useAuth()
@@ -55,28 +49,8 @@ export default function LoginPage() {
         <Button type="submit" disabled={busy} className="w-full">{busy ? 'Logging in…' : 'Log in'}</Button>
       </form>
       <p className="mt-5 text-sm text-ink-soft">
-        New to the demonstration? <Link to="/register" className="font-medium text-teal-700 hover:underline">Register</Link>
+        New to RideBaton? <Link to="/register" className="font-medium text-teal-700 hover:underline">Register</Link>
       </p>
-
-      <section aria-labelledby="links-title" className="mt-10 border-t border-line pt-6">
-        <h2 id="links-title" className="font-semibold text-navy-900">Simulated secure links</h2>
-        <p className="mt-1 text-sm text-ink-soft">
-          School staff and parents never log in. In use, each link would arrive by email or text message.
-        </p>
-        <ul className="mt-3 space-y-2">
-          {demoLinks.map((link) => (
-            <li key={link.to}>
-              <Link to={link.to} target="_blank" className="flex items-center justify-between gap-3 rounded-lg border border-line bg-white px-4 py-3 hover:border-teal-600">
-                <span>
-                  <span className="block text-sm font-medium text-navy-900">{link.label}</span>
-                  <span className="block text-sm text-ink-soft">{link.note}</span>
-                </span>
-                <ExternalLink className="size-4 shrink-0 text-teal-700" aria-label="Opens in a new tab" />
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
     </AccountLayout>
   )
 }

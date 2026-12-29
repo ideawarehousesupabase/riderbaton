@@ -128,7 +128,7 @@ export function EvidencePackPage() {
             ]} />
           </Panel>
         </div>
-        <Panel title="Timestamped event history" note="Prototype record. Hash chaining and immutable storage are planned, not built." className="self-start">
+        <Panel title="Timestamped event history" className="self-start">
           <Timeline events={pack.events} />
         </Panel>
       </div>

@@ -12,9 +12,7 @@ export const AccountLayout = ({ title, intro, children }: { title: string; intro
           The right adult, the right information and the right rescue medication, checked before each school run.
         </p>
       </div>
-      <p className="max-w-sm text-sm text-navy-200">
-        Prototype login for controlled demonstrations. It is not production security. Do not use a password you use anywhere else.
-      </p>
+      <div />
     </aside>
     <main className="flex flex-col px-5 py-6 sm:px-10">
       <Link to="/" className="lg:hidden"><Logo /></Link>

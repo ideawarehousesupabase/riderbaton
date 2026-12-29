@@ -97,7 +97,7 @@ describe('passenger assistant journey', () => {
 
   it('queues events with no signal and sends them on reconnect', async () => {
     const { user } = renderApp('/assistant/run/PM-14', { role })
-    await user.click(await screen.findByRole('button', { name: /simulate no signal/i }))
+    await user.click(await screen.findByRole('button', { name: /switch to offline mode/i }))
     await user.click(screen.getByRole('button', { name: 'Complete briefing' }))
     expect(await screen.findByText(/2 events queued/i)).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: /reconnect/i }))

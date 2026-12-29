@@ -2,9 +2,9 @@ import { ChevronRight, LogOut } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import { useAuth, useUser } from '@/auth/AuthContext'
 import { StatusBadge } from '@/components/Badge'
-import { DemoClock, ResetDemoButton } from '@/components/DemoNotice'
+import { DemoClock } from '@/components/DemoNotice'
 import { DEMO_ASSISTANT_ID } from '@/data/organisations'
-import { activeFlags, assistantName, childName, findRoute, receivedAll, todaysJourneys, vehicleFor } from '@/state/selectors'
+import { activeFlags, childName, findRoute, receivedAll, todaysJourneys, vehicleFor } from '@/state/selectors'
 import { useDemo } from '@/state/store'
 
 export function MyRunsPage() {
@@ -51,12 +51,10 @@ export function MyRunsPage() {
       <div className="mt-8 overflow-hidden rounded-xl border border-line bg-white">
         <p className="border-b border-line px-4 py-3 text-sm">
           <span className="font-medium">{user.fullName}</span>
-          <span className="block text-ink-soft">Using the demonstration record {DEMO_ASSISTANT_ID}, {assistantName(state, DEMO_ASSISTANT_ID)}</span>
+          <span className="block text-ink-soft">{user.role}</span>
         </p>
-        <ResetDemoButton className={quiet} />
-        <button type="button" onClick={signOut} className={`${quiet} border-t border-line`}><LogOut className="size-4" aria-hidden="true" />Log out</button>
+        <button type="button" onClick={signOut} className={quiet}><LogOut className="size-4" aria-hidden="true" />Log out</button>
       </div>
-      <p className="mt-4 text-center text-sm text-ink-soft">Prototype with fictional data</p>
     </main>
   )
 }

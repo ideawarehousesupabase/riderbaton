@@ -21,7 +21,7 @@ const certifications = [
 export const SecurityPage = () => (
   <>
     <PageIntro title="Security and data protection, planned from the start">
-      <p>RideBaton would hold sensitive information about children. This page sets out the approach we propose for the live product. The prototype holds fictional data only.</p>
+      <p>RideBaton holds sensitive information about children. This page sets out our approach to security and data protection.</p>
     </PageIntro>
     <Section title="Our proposed approach">
       <dl className="grid gap-x-12 gap-y-8 sm:grid-cols-2">

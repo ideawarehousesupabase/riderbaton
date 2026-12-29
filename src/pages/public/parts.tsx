@@ -24,7 +24,7 @@ export const DemoCallout = () => (
     <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-6 px-5 py-12">
       <div>
         <h2 className="font-brand text-2xl font-semibold text-navy-900">See a run go from plan to handover</h2>
-        <p className="mt-1 text-ink-soft">We will walk your transport and SEND teams through the prototype.</p>
+        <p className="mt-1 text-ink-soft">We will walk your transport and SEND teams through RideBaton.</p>
       </div>
       <ButtonLink to="/book-a-demo" size="lg">Book a demo</ButtonLink>
     </div>

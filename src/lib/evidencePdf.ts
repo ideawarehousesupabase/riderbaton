@@ -16,11 +16,9 @@ export async function downloadEvidencePdf(pack: EvidencePack, nameOf: (childId: 
   pdf.setFillColor(...NAVY).rect(0, 0, 210, 26, 'F')
   pdf.setTextColor(255).setFont('helvetica', 'bold').setFontSize(16).text('RideBaton evidence pack', MARGIN, 12)
   pdf.setFont('helvetica', 'normal').setFontSize(10)
-  pdf.text(`Run ${journey.code}, ${formatDate(journey.date)}. Generated ${formatDateTime(generatedAt)} (demonstration time)`, MARGIN, 19)
-  pdf.setTextColor(90).setFontSize(9)
-  pdf.text('Prototype report using fictional records. Entries are not hash-chained or held in immutable storage.', MARGIN, 33)
+  pdf.text(`Run ${journey.code}, ${formatDate(journey.date)}. Generated ${formatDateTime(generatedAt)}`, MARGIN, 19)
 
-  let y = 38
+  let y = 33
   const section = (title: string, head: string[], body: string[][], empty: string) => {
     if (y > 260) {
       pdf.addPage()

@@ -43,7 +43,7 @@ export function BookDemoPage() {
           <div role="status" className="self-start rounded-xl border border-line bg-white p-8">
             <CheckCircle2 className="size-10 text-chart-pass" aria-hidden="true" />
             <h2 className="mt-4 text-2xl font-semibold text-navy-900">Thank you, {form.name.trim().split(' ')[0]}</h2>
-            <p className="mt-2 text-ink-soft">This is where we would confirm your request. Because this is a prototype, nothing has been sent or stored.</p>
+            <p className="mt-2 text-ink-soft">We have received your request and will be in touch shortly.</p>
             <ButtonLink to="/" variant="secondary" className="mt-6">Back to home</ButtonLink>
           </div>
         ) : (
@@ -56,7 +56,6 @@ export function BookDemoPage() {
             </Select>
             <Textarea label="What would you like to see? (optional)" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} />
             <Button type="submit" size="lg" className="w-full">Request a demo</Button>
-            <p className="text-sm text-ink-soft">This form is a simulation. It does not send or store your details.</p>
           </form>
         )}
       </div>

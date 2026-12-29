@@ -73,7 +73,6 @@ function SiteLayout() {
               <li key={p.to}><Link to={p.to} className="hover:text-white hover:underline">{p.label}</Link></li>
             ))}
           </ul>
-          <p className="w-full border-t border-navy-800 pt-5 text-sm">This website is part of a clickable prototype. The people, organisations and records in the demonstration are fictional.</p>
         </div>
       </footer>
     </div>

@@ -67,8 +67,7 @@ function Shell() {
             ) : (
               <button
                 type="button"
-                aria-label="Simulate no signal"
-                title="Demonstration control: simulate no signal"
+                aria-label="Switch to offline mode"
                 onClick={() => dispatch({ type: 'device/offline', offline: true, actor })}
                 className="flex min-h-11 items-center gap-1.5 rounded-lg px-2 text-sm hover:bg-navy-800"
               >

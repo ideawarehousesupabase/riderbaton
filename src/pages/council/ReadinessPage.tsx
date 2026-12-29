@@ -76,7 +76,7 @@ export function ReadinessPage() {
           ]}
         />
       </Panel>
-      <Panel title="Reason codes" note="Prototype rules. A council's clinical leads would approve the final rule pack." className="mt-6">
+      <Panel title="Reason codes" className="mt-6">
         <ul className="grid gap-x-8 gap-y-2.5 sm:grid-cols-2">
           {Object.entries(REASON_CODES).map(([code, { label, outcome: result }]) => (
             <li key={code} className="flex items-center gap-2.5 text-sm">

@@ -57,9 +57,6 @@ export function ProtocolPage() {
       )}
 
       {shown && <History run={shown} />}
-      <p className="mt-4 text-sm text-ink-soft">
-        Demonstration steps taken from the business plan. Not clinical guidance. A clinical adviser must approve the steps and times before real use.
-      </p>
     </>
   )
 }
@@ -113,7 +110,7 @@ function Runner({ run, actor }: { run: ProtocolRun; actor: string }) {
         <Button size="lg" variant="secondary" onClick={() => dispatch({ type: 'protocol/end', runId: run.id, actor })}>End protocol</Button>
       </div>
       <button type="button" onClick={() => dispatch({ type: 'protocol/skip', runId: run.id, seconds: 60 })} className="mx-auto flex min-h-11 items-center gap-2 text-sm font-medium text-ink-soft underline underline-offset-2">
-        <FastForward className="size-4" aria-hidden="true" />Skip ahead 1 minute (demonstration only)
+        <FastForward className="size-4" aria-hidden="true" />Skip ahead 1 minute
       </button>
     </div>
   )

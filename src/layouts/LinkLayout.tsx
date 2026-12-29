@@ -7,7 +7,6 @@ export const LinkLayout = ({ children }: { children: ReactNode }) => (
   <div className="flex min-h-dvh flex-col bg-canvas">
     <header className="border-b border-line bg-white px-4 py-3"><div className="mx-auto max-w-lg"><Logo /></div></header>
     <main className="mx-auto w-full max-w-lg flex-1 px-4 py-8">{children}</main>
-    <footer className="px-4 py-5 text-center text-sm text-ink-soft">Prototype with fictional data. This secure link is simulated.</footer>
   </div>
 )
 

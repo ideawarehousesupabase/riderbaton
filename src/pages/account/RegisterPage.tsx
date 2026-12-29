@@ -53,7 +53,7 @@ export default function RegisterPage() {
   }
 
   return (
-    <AccountLayout title="Create an account" intro="Choose the role you want to demonstrate.">
+    <AccountLayout title="Create an account" intro="Choose your role to get started.">
       <form onSubmit={submit} noValidate className="space-y-5">
         {failure && <FormError>{failure}</FormError>}
         <Input label="Full name" autoComplete="name" {...field('fullName')} />

@@ -1,7 +1,7 @@
 import { DemoCallout, PageIntro, Section } from './parts'
 
 const stages = [
-  ['Prototype testing', 'Months 1 to 2', 'Ten passenger assistants try the clickable prototype in test sessions.'],
+  ['Usability testing', 'Months 1 to 2', 'Ten passenger assistants test RideBaton in guided sessions.'],
   ['Shadow pilot', 'Months 8 to 9', 'Six weeks on two routes, running alongside the council’s current practice.'],
   ['Paid pilot', 'From Month 10', 'One council and its operators go live for twelve months, starting with children whose plans include epilepsy or rescue medication.'],
 ]

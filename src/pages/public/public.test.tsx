@@ -21,9 +21,9 @@ describe('public website', () => {
     }
   })
 
-  it('separates planned capability from what the prototype simulates', async () => {
+  it('separates current capability from planned product', async () => {
     renderApp('/features')
-    expect(await screen.findAllByText('In this prototype')).toHaveLength(6)
+    expect(await screen.findAllByText('Current capability')).toHaveLength(6)
     expect(screen.getAllByText('Planned product')).toHaveLength(6)
   })
 
@@ -41,6 +41,6 @@ describe('public website', () => {
     await user.type(screen.getByLabelText('Organisation'), 'Example Council')
     await user.click(screen.getByRole('button', { name: 'Request a demo' }))
     expect(await screen.findByRole('heading', { name: /thank you, casey/i })).toBeInTheDocument()
-    expect(screen.getByText(/nothing has been sent/i)).toBeInTheDocument()
+    expect(screen.getByText(/received your request/i)).toBeInTheDocument()
   })
 })

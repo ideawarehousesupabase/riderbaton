@@ -2,7 +2,7 @@ import { LogOut, Menu, X, type LucideIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth, useUser } from '@/auth/AuthContext'
-import { DemoClock, ResetDemoButton } from '@/components/DemoNotice'
+import { DemoClock } from '@/components/DemoNotice'
 import { Logo } from '@/components/Logo'
 import { cx } from '@/lib/cx'
 
@@ -61,7 +61,6 @@ export function DashboardLayout({ organisation, area, nav }: { organisation: str
               <p className="truncate font-medium">{user.fullName}</p>
               <p className="text-navy-200">{user.role}</p>
             </div>
-            <ResetDemoButton className={quiet} />
             <button type="button" onClick={signOut} className={quiet}>
               <LogOut className="size-4" aria-hidden="true" />
               Log out
@@ -74,7 +73,6 @@ export function DashboardLayout({ organisation, area, nav }: { organisation: str
         <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-b border-line bg-white px-4 py-3 sm:px-8">
           <p className="text-sm">
             <span className="font-semibold text-navy-900">{organisation}</span>
-            <span className="text-ink-soft"> · Prototype with fictional data</span>
           </p>
           <span className="text-ink-soft"><DemoClock /></span>
         </div>
