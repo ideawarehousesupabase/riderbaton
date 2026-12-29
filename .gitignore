@@ -1,0 +1,13 @@
+node_modules
+dist
+coverage
+*.log
+.DS_Store
+
+# Environment files hold the Firebase configuration
+.env
+.env.*
+!.env.example
+
+# Local demo sign-in details
+*.local.md

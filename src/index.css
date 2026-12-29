@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-brand: 'Poppins', 'Inter Variable', ui-sans-serif, sans-serif;
+
+  /* Brand colours, taken from the business plan */
+  --color-navy-50: #f2f5fa;
+  --color-navy-100: #dfe6f1;
+  --color-navy-200: #c0cde1;
+  --color-navy-600: #35588f;
+  --color-navy-700: #27467a;
+  --color-navy-800: #1c3561;
+  --color-navy-900: #14284b;
+  --color-navy-950: #0d1b36;
+  --color-teal-50: #edf6f4;
+  --color-teal-100: #d5eae7;
+  --color-teal-200: #a9d3ce;
+  --color-teal-600: #1f7a72;
+  --color-teal-700: #17635c;
+  --color-teal-800: #124d48;
+  --color-baton-100: #fff1d3;
+  --color-baton-400: #ffb020;
+  --color-baton-500: #f0a010;
+
+  /* Chart fills, checked for colour-blind separation */
+  --color-chart-pass: #159a6b;
+  --color-chart-escalate: #e09a1f;
+  --color-chart-fail: #b5443a;
+  --color-chart-awaiting: #c3cbd8;
+
+  /* Text and surfaces */
+  --color-ink: #17233a;
+  --color-ink-soft: #52607a;
+  --color-line: #dde3ec;
+  --color-canvas: #f5f7fa;
+
+  /* Readiness outcomes. Always shown with an icon and a word. */
+  --color-pass: #1b6b43;
+  --color-pass-bg: #e6f4ec;
+  --color-pass-line: #9fd0b5;
+  --color-escalate: #855000;
+  --color-escalate-bg: #fff3da;
+  --color-escalate-line: #ecc67c;
+  --color-fail: #9c2d24;
+  --color-fail-bg: #fcebe9;
+  --color-fail-line: #e8b0aa;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-canvas font-sans text-ink antialiased;
+  }
+  button:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-teal-600);
+    outline-offset: 2px;
+  }
+  dialog {
+    margin: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
