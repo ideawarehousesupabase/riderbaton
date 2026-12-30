@@ -5,7 +5,7 @@ import { Logo } from '@/components/Logo'
 export const AccountLayout = ({ title, intro, children }: { title: string; intro: string; children: ReactNode }) => (
   <div className="grid min-h-dvh lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
     <aside className="hidden flex-col justify-between bg-navy-900 p-10 text-white lg:flex">
-      <Link to="/"><Logo onDark /></Link>
+      <Link to="/" className="self-start"><Logo onDark stacked /></Link>
       <div>
         <p className="max-w-sm font-brand text-3xl leading-tight font-semibold">Every plan read. Every journey ready.</p>
         <p className="mt-4 max-w-sm text-navy-100">
@@ -15,7 +15,7 @@ export const AccountLayout = ({ title, intro, children }: { title: string; intro
       <div />
     </aside>
     <main className="flex flex-col px-5 py-6 sm:px-10">
-      <Link to="/" className="lg:hidden"><Logo /></Link>
+      <Link to="/" className="self-start lg:hidden"><Logo /></Link>
       <div className="m-auto w-full max-w-md py-8">
         <h1 className="text-2xl font-semibold tracking-tight text-navy-900">{title}</h1>
         <p className="mt-1 text-ink-soft">{intro}</p>

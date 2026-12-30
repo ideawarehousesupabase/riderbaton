@@ -1,5 +1,7 @@
 import { jsPDF } from 'jspdf'
 import autoTable from 'jspdf-autotable'
+import logoLettering from '@/assets/logo-wordmark-white.png'
+import logoMark from '@/assets/logo-mark.png'
 import type { EvidencePack } from './evidence'
 import { formatDate, formatDateTime, formatElapsed, formatTimeWithSeconds } from './dates'
 import { describeReasons } from './readiness'
@@ -8,15 +10,19 @@ import { asSentence } from '@/lib/text'
 const NAVY: [number, number, number] = [20, 40, 75]
 const MARGIN = 14
 
+const imageBytes = async (url: string) => new Uint8Array(await (await fetch(url)).arrayBuffer())
+
 /** Builds the evidence report from mock records and downloads it as a PDF. */
 export async function downloadEvidencePdf(pack: EvidencePack, nameOf: (childId: string) => string, generatedAt: string) {
   const pdf = new jsPDF()
   const { journey } = pack
 
   pdf.setFillColor(...NAVY).rect(0, 0, 210, 26, 'F')
-  pdf.setTextColor(255).setFont('helvetica', 'bold').setFontSize(16).text('RideBaton evidence pack', MARGIN, 12)
+  pdf.setTextColor(255).setFont('helvetica', 'bold').setFontSize(16).text('Evidence pack', MARGIN, 12)
   pdf.setFont('helvetica', 'normal').setFontSize(10)
   pdf.text(`Run ${journey.code}, ${formatDate(journey.date)}. Generated ${formatDateTime(generatedAt)}`, MARGIN, 19)
+  const [mark, lettering] = await Promise.all([logoMark, logoLettering].map(imageBytes))
+  pdf.addImage(mark, 'PNG', 136, 4, 16.9, 18).addImage(lettering, 'PNG', 155, 8.2, 41, 9.6)
 
   let y = 33
   const section = (title: string, head: string[], body: string[][], empty: string) => {
