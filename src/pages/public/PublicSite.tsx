@@ -5,6 +5,8 @@ import { ButtonLink } from '@/components/Button'
 import { Logo } from '@/components/Logo'
 import { cx } from '@/lib/cx'
 import { BookDemoPage } from './BookDemoPage'
+import { ContactPage } from './ContactPage'
+import { FaqPage } from './FaqPage'
 import { FeaturesPage } from './FeaturesPage'
 import { HomePage } from './HomePage'
 import { HowItWorksPage } from './HowItWorksPage'
@@ -16,6 +18,8 @@ const pages = [
   { label: 'Features', to: '/features' },
   { label: 'Security', to: '/security' },
   { label: 'Pilot', to: '/pilot' },
+  { label: 'FAQ', to: '/faq' },
+  { label: 'Contact us', to: '/contact' },
 ]
 
 export default function PublicSite() {
@@ -27,6 +31,8 @@ export default function PublicSite() {
         <Route path="features" element={<FeaturesPage />} />
         <Route path="security" element={<SecurityPage />} />
         <Route path="pilot" element={<PilotPage />} />
+        <Route path="faq" element={<FaqPage />} />
+        <Route path="contact" element={<ContactPage />} />
         <Route path="book-a-demo" element={<BookDemoPage />} />
         <Route path="*" element={<NotFound />} />
       </Route>
@@ -47,17 +53,17 @@ function SiteLayout() {
       <header className="sticky top-0 z-30 border-b border-line bg-white">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 px-5 py-3">
           <Link to="/" aria-label="RideBaton home"><Logo /></Link>
-          <button type="button" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)} className="grid size-11 place-items-center rounded-lg text-navy-900 hover:bg-navy-50 md:hidden">
+          <button type="button" aria-expanded={open} aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)} className="grid size-11 place-items-center rounded-lg text-navy-900 hover:bg-navy-50 lg:hidden">
             {open ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
-          <nav aria-label="Main" className={cx('w-full flex-col gap-1 pt-3 pb-1 md:flex md:w-auto md:flex-row md:items-center md:py-0', open ? 'flex' : 'hidden')}>
+          <nav aria-label="Main" className={cx('w-full flex-col gap-1 pt-3 pb-1 lg:flex lg:w-auto lg:flex-row lg:items-center lg:py-0', open ? 'flex' : 'hidden')}>
             {pages.map((page) => (
-              <NavLink key={page.to} to={page.to} className={({ isActive }) => cx('rounded-lg px-3 py-2.5 text-sm font-medium md:py-2', isActive ? 'bg-navy-50 text-navy-900' : 'text-ink-soft hover:text-navy-900')}>
+              <NavLink key={page.to} to={page.to} className={({ isActive }) => cx('rounded-lg px-3 py-2.5 text-sm font-medium lg:py-2', isActive ? 'bg-navy-50 text-navy-900' : 'text-ink-soft hover:text-navy-900')}>
                 {page.label}
               </NavLink>
             ))}
-            <NavLink to="/login" className="rounded-lg px-3 py-2.5 text-sm font-medium text-teal-700 hover:text-teal-800 md:ml-3 md:py-2">Log in</NavLink>
-            <ButtonLink to="/book-a-demo" size="sm" className="mt-1 md:mt-0 md:ml-1">Book a demo</ButtonLink>
+            <NavLink to="/login" className="rounded-lg px-3 py-2.5 text-sm font-medium text-teal-700 hover:text-teal-800 lg:ml-3 lg:py-2">Log in</NavLink>
+            <ButtonLink to="/book-a-demo" size="sm" className="mt-1 lg:mt-0 lg:ml-1">Book a demo</ButtonLink>
           </nav>
         </div>
       </header>

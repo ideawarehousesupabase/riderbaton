@@ -15,6 +15,8 @@ describe('public website', () => {
       ['Features', /six/i],
       ['Security', /security/i],
       ['Pilot', /pilot/i],
+      ['FAQ', /questions/i],
+      ['Contact us', /contact us/i],
     ] as const) {
       await user.click(nav.getByRole('link', { name: link }))
       expect(await screen.findByRole('heading', { level: 1, name: heading })).toBeInTheDocument()
@@ -42,5 +44,32 @@ describe('public website', () => {
     await user.click(screen.getByRole('button', { name: 'Request a demo' }))
     expect(await screen.findByRole('heading', { name: /thank you, casey/i })).toBeInTheDocument()
     expect(screen.getByText(/received your request/i)).toBeInTheDocument()
+  })
+
+  it('gives contact details that open an email or a call', async () => {
+    renderApp('/contact')
+    const main = within(await screen.findByRole('main'))
+    expect(await main.findByRole('link', { name: 'ridebatondeveloper@gmail.com' })).toHaveAttribute('href', 'mailto:ridebatondeveloper@gmail.com')
+    expect(main.getByRole('link', { name: '07721 973362' })).toHaveAttribute('href', 'tel:+447721973362')
+    expect(main.getByRole('link', { name: '07721 973336' })).toHaveAttribute('href', 'tel:+447721973336')
+    expect(main.getByText(/call 999/i)).toBeInTheDocument()
+  })
+
+  it('opens an answer when its question is chosen', async () => {
+    const { user } = renderApp('/faq')
+    const question = await screen.findByText('What should I do if a child fails the readiness check?')
+    const answer = screen.getByText(/the child is held/i)
+    expect(answer).not.toBeVisible()
+    await user.click(question)
+    expect(answer).toBeVisible()
+  })
+
+  it('answers questions for every kind of user and leads on to contact', async () => {
+    const { user } = renderApp('/faq')
+    for (const name of ['Getting started', 'Passenger assistants', 'Council duty officers', 'Transport operators', 'School staff and parents']) {
+      expect(await screen.findByRole('heading', { level: 2, name })).toBeInTheDocument()
+    }
+    await user.click(within(screen.getByRole('main')).getByRole('link', { name: 'Contact us' }))
+    expect(await screen.findByRole('heading', { level: 1, name: /contact us/i })).toBeInTheDocument()
   })
 })
